@@ -1,0 +1,41 @@
+data:
+  dataset_name: ag_news
+  valid_ratio: 0.1
+  max_length: 128
+  min_freq: 2
+  batch_size: 64
+  num_workers: 0
+
+model:
+  name: cnn_bilstm_attention_max
+  vocab_size: null
+  embed_dim: 300
+  conv_channels: 128
+  kernel_sizes: [3, 4, 5]
+  hidden_dim: 128
+  num_layers: 1
+  dropout: 0.5
+  num_classes: 4
+  attention_dim: 128
+  pad_idx: 0
+
+embeddings:
+  enabled: true
+  type: glove
+  path: data/glove/glove.6B.300d.txt
+  freeze: false
+  random_scale: 0.05
+
+train:
+  epochs: 10
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  seed: 42
+  device: auto
+  save_dir: checkpoints/glove_attention_max
+  output_dir: outputs/glove_attention_max
+  log_interval: 100
+  early_stopping:
+    enabled: true
+    patience: 3
+    min_delta: 0.0
